@@ -1,4 +1,4 @@
-# This workflow will install Python dependencies, run tests and lint with a single version of Python
+# This workflow will install Python dependencies, run tests and lint across the supported Python versions and operating systems
 # For more information see: https://help.github.com/actions/language-and-framework-guides/using-python-with-github-actions
 
 name: Test Python
@@ -16,10 +16,17 @@ permissions:
 jobs:
   build:
 
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     strategy:
+      fail-fast: false
       matrix:
+        os: [ubuntu-latest]
         python: ["3.7", "3.8", "3.9", "3.10"]
+        include:
+          - os: windows-latest
+            python: "3.10"
+          - os: macos-latest
+            python: "3.10"
         
     steps:
     - uses: actions/checkout@v3
